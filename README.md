@@ -1,4 +1,4 @@
-# Customize your terminal using oh-my-posh theme
+# Customize your terminal using the Oh My Posh theme
 
 Customizing your Windows terminal using Oh-My-Posh can greatly enhance your command line experience. Follow these steps to get started:
 
@@ -26,13 +26,36 @@ Customizing your Windows terminal using Oh-My-Posh can greatly enhance your comm
 
    Visit [NerdFonts](https://www.nerdfonts.com/) and download your preferred Nerd Font. For example, you can download 'Hack Nerd-Font'.
 
-3. **Create a PowerShell Profile**
+### 3. Create a PowerShell Profile
 
-   Run the following command to create a PowerShell profile:
+Run the following command to create a PowerShell profile:
 
-   ```powershell
-   echo 'test string' > $PROFILE
-   ```
+```powershell
+echo 'test string' > $PROFILE
+```
+
+#### Troubleshooting: `DirectoryNotFoundException`
+
+If the `WindowsPowerShell` directory does not exist yet, PowerShell will throw an error (`Could not find a part of the path ...\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1`). 
+
+To fix this, manually create the folder inside `Documents` and re-run the command:
+
+```powershell
+# 1. Navigate to your Documents folder
+cd ~\Documents\
+
+# 2. Create the WindowsPowerShell directory
+mkdir WindowsPowerShell
+
+# 3. Navigate into the new directory and create the profile
+cd .\WindowsPowerShell\
+echo 'test string' > $PROFILE
+```
+
+> **Tip:** Alternatively, you can create both the missing directory and the profile file in a single command from anywhere using:
+> ```powershell
+> New-Item -Path $PROFILE -Type File -Force
+> ```
 
 4. **Configure Themes**
 
